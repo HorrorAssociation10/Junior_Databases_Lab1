@@ -1,0 +1,39 @@
+CREATE TABLE IF NOT EXISTS developers(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS games(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(512) NOT NULL,
+    normalized_title VARCHAR(512) NOT NULL,
+    release_date DATE,
+    developer_id INT,
+    FOREIGN KEY (developer_id) REFERENCES developers(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS genres(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS game_genres(
+	game_id INT NOT NULL,
+    genre_id INT NOT NULL,
+    PRIMARY KEY (game_id, genre_id),
+    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE,
+    FOREIGN KEY (genre_id) REFERENCES genres(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS offers(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    game_id INT NOT NULL,
+    remote_id VARCHAR(100) NOT NULL,
+    store_name VARCHAR(255) NOT NULL,
+    price_raw VARCHAR(255),
+    price_numeric DECIMAL(10, 2) DEFAULT 0.00,
+    currency VARCHAR(10) DEFAULT 'RUB',
+    url VARCHAR(512) NOT NULL,
+    image_url VARCHAR(512),
+    FOREIGN KEY (game_id) REFERENCES games(id) ON DELETE CASCADE
+);

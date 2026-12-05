@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ game.title }} — PostGame</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">PostGame <span class="badge-ibd">ИБД</span></a>
+    <a href="/" class="btn-search" style="padding: 8px 16px; font-size: 0.9rem;">← Вернуться к поиску</a>
+</header>
+
+<main class="container">
+    <div class="card" style="flex-direction: row; flex-wrap: wrap; max-width: 960px; margin: 0 auto;">
+        <div style="flex: 1 1 360px; background: #22252e; display: flex; align-items: center; justify-content: center;">
+            {% if cover %}
+                <img src="{{ cover }}" alt="{{ game.title }}" style="width: 100%; height: 100%; max-height: 360px; object-fit: cover;">
+            {% else %}
+                <div class="cover-placeholder" style="height: 300px;">Нет обложки</div>
+            {% endif %}
+        </div>
+
+        <div class="card-content" style="flex: 1 1 440px; padding: 28px;">
+            <h1 class="game-title" style="font-size: 1.6rem; margin-bottom: 12px;">{{ game.title }}</h1>
+            
+            <div class="game-meta" style="font-size: 0.95rem; margin-bottom: 16px;">
+                <div style="margin-bottom: 6px;"> <strong>Разработчик / Издатель:</strong> {{ game.developer or 'Не указан' }}</div>
+                <div> <strong>Дата выхода:</strong> {{ game.release_date or 'Не указана' }}</div>
+            </div>
+
+            {% if genres %}
+            <div class="genres-list" style="margin-bottom: 24px;">
+                {% for genre in genres %}
+                    <span class="genre-badge" style="font-size: 0.85rem; padding: 4px 10px;">{{ genre }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="offers-section">
+                <div class="offers-title">Сравнение цен в магазинах ({{ offers|length }}):</div>
+                <div class="offers-list">
+                    {% for offer in offers %}
+                    <a href="{{ offer.url }}" target="_blank" class="offer-link" style="padding: 12px 16px;">
+                        <span class="store-name" style="font-size: 1rem;">
+                            {% if offer.store_name == 'Steam' %}🟦 Steam
+                            {% elif offer.store_name == 'GOG' %}🟪 GOG
+                            {% else %}🔵 PlayStation Store{% endif %}
+                        </span>
+                        <span class="offer-price" style="font-size: 1.05rem;">
+                            {% if offer.price_numeric == 0 %}Бесплатно{% else %}{{ offer.price_raw }}{% endif %} ↗
+                        </span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

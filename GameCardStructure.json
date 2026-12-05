@@ -1,0 +1,11 @@
+{
+    "remote_id": "12345",
+    "title": "Название игры",
+    "price": "499 ₽",
+    "url": "https://...",
+    "image_url": "https://...",
+    "store": "Steam",
+    "developer": "Название студии (или пусто)",
+    "release_date": "21 Aug, 2012",
+    "genres": ["Action", "FPS"]
+}

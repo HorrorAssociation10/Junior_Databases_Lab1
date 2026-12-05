@@ -1,0 +1,150 @@
+:root { 
+    box-sizing: border-box;
+    margin: 0; 
+    padding: 0; 
+}
+body {
+    background-color: #0f1115;
+    color: #e4e6eb;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+}
+a { 
+    text-decoration: none; 
+    color: inherit; 
+}
+/* Шапка сайта */
+.navbar {
+    background-color: #181a20;
+    border-bottom: 1px solid #2b2f3a;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.brand { font-size: 1.35rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 10px; }
+.badge-ibd { background: #3b82f6; color: #fff; font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.5px; }
+.stats { display: flex; gap: 24px; font-size: 0.92rem; color: #9ca3af; }
+.stats strong { font-weight: 700; }
+.stat-games { color: #38bdf8; }
+.stat-offers { color: #4ade80; }
+.stat-merged { color: #fbbf24; }
+
+/* Основной контейнер */
+.container { 
+    max-width: 1280px;
+    margin: 28px auto;
+    padding: 0 24px; 
+}
+/* Панель поиска */
+.search-panel {
+    background-color: #181a20;
+    border: 1px solid #2b2f3a;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 32px;
+}
+.input-text, .select-store {
+    background-color: #0f1115;
+    border: 1px solid #374151;
+    color: #f3f4f6;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.input-text { flex: 1; min-width: 240px; }
+.input-text:focus, .select-store:focus { border-color: #3b82f6; }
+.checkbox-label { 
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #d1d5db;
+    cursor: pointer;
+    user-select: none;
+}
+.checkbox-label input { 
+    width: 16px; 
+    height: 16px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+.btn-search {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-search:hover { background-color: #2563eb; }
+
+/* Сетка карточек */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+    margin-bottom: 50px;
+}
+.card {
+    background-color: #181a20;
+    border: 1px solid #2b2f3a;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.card:hover { transform: translateY(-4px); border-color: #4b5563; }
+.cover { width: 100%; height: 190px; object-fit:scale-down; background-color: #22252e; display: block; }
+.cover-placeholder {
+    width: 100%; height: 190px; background-color: #22252e;
+    display: flex; align-items: center; justify-content: center;
+    color: #6b7280; font-size: 0.9rem;
+}
+.card-content { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.game-title { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+.game-meta { font-size: 0.85rem; color: #9ca3af; margin-bottom: 12px; }
+/* Теги жанров */
+.genres-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.genre-badge {
+    background-color: #262a34;
+    color: #d1d5db;
+    font-size: 0.78rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+}
+/* Блок цен магазинов */
+.offers-section { margin-top: auto; padding-top: 14px; border-top: 1px solid #2b2f3a; }
+.offers-title { font-size: 0.8rem; color: #9ca3af; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.offers-list { display: flex; flex-direction: column; gap: 8px; }
+.offer-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #20232b;
+    border: 1px solid #323744;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: background 0.15s, border-color 0.15s;
+}
+.offer-link:hover { background-color: #2a2e38; border-color: #3b82f6; }
+.store-name { font-weight: 500; color: #f3f4f6; }
+.offer-price { font-weight: 700; color: #fbbf24; }
+.empty-msg { text-align: center; padding: 40px; background: #181a20; border-radius: 12px; color: #9ca3af; }

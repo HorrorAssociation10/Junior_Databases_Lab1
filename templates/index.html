@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostGame — Интеграционная БД видеоигр</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="brand">PostGame <span class="badge-ibd">ИБД</span></a>
+    <div class="stats">
+        <span>Уникальных игр: <strong class="stat-games">{{ total_games }}</strong></span>
+        <span>Предложений: <strong class="stat-offers">{{ total_offers }}</strong></span>
+        <span>Склеено дублей: <strong class="stat-merged">{{ merged_count }}</strong></span>
+    </div>
+</header>
+
+<main class="container">
+    <form method="GET" action="/" class="search-panel">
+        <input type="text" name="q" class="input-text" placeholder="Поиск по названию игры или студии..." value="{{ search_query }}">
+        
+        <select name="store" class="select-store">
+            <option value="">Все магазины</option>
+            <option value="Steam" {% if store_filter == 'Steam' %}selected{% endif %}>Steam</option>
+            <option value="GOG" {% if store_filter == 'GOG' %}selected{% endif %}>GOG</option>
+            <option value="PlayStation" {% if store_filter == 'PlayStation' %}selected{% endif %}>PlayStation Store</option>
+        </select>
+
+        <label class="checkbox-label">
+            <input type="checkbox" name="merged" value="1" {% if only_merged %}checked{% endif %}>
+            Только склеенные (2+ магазина)
+        </label>
+
+        <button type="submit" class="btn-search">Найти</button>
+    </form>
+
+    {% if games %}
+    <div class="games-grid">
+        {% for game in games %}
+        <a href="/product/{{ game.id }}" class="card">
+            {% if game.cover %}
+                <img src="{{ game.cover }}" alt="{{ game.title }}" class="cover">
+            {% else %}
+                <div class="cover-placeholder">Нет обложки</div>
+            {% endif %}
+
+            <div class="card-content">
+                <h2 class="game-title">{{ game.title }}</h2>
+                <div class="game-meta">
+                    {% if game.developer %} {{ game.developer }}{% endif %}
+                </div>
+
+                <div class="offers-section" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="badge-ibd" style="background: #262a34; color: #9ca3af;">
+                        Предложений: {{ game.offers_count }}
+                    </span>
+                    <span class="offer-price" style="font-size: 1.05rem;">
+                        от {{ game.min_price }}
+                    </span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+        <div class="empty-msg">По вашему запросу игр не найдено.</div>
+    {% endif %}
+</main>
+
+</body>
+</html>
